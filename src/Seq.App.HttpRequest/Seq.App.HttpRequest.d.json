@@ -1,0 +1,82 @@
+{
+  "$schema": "https://getseq.net/schema/app-definition/v3",
+  "name": "HTTP",
+  "description": "Send events and notifications from Seq to a remote HTTP/REST/WebHook endpoint.",
+  "capabilities": [],
+  "platform": {
+    "hosted-dotnet": {
+      "seqAppTypeName": "Seq.App.HttpRequest.HttpApp"
+    },
+    "wasi-wasm": {
+      "executable": "wasi-wasm/httprequest.wasm"
+    }
+  },
+  "settings": {
+    "Url": {
+      "displayName": "URL",
+      "helpText": "The target URL. May include template substitutions based on event properties, for example, `https://api.example.com/notify?to={Email}`. Placeholders in templates will be URI-encoded.",
+      "syntax": "template"
+    },
+    "Method": {
+      "helpText": "The HTTP method to use. The default is `POST`.",
+      "isOptional": true,
+      "inputType": "select",
+      "allowedValues": [
+        {
+          "value": "GET"
+        },
+        {
+          "value": "PUT"
+        },
+        {
+          "value": "POST"
+        },
+        {
+          "value": "DELETE"
+        },
+        {
+          "value": "HEAD"
+        }
+      ],
+      "syntax": "code"
+    },
+    "Body": {
+      "helpText": "The request body to send.",
+      "isOptional": true,
+      "inputType": "longText",
+      "syntax": "template"
+    },
+    "BodyIsTemplate": {
+      "displayName": "Body is a template",
+      "helpText": "Treat the request body (above) as a template over event properties.",
+      "isOptional": true,
+      "inputType": "checkbox"
+    },
+    "MediaType": {
+      "displayName": "Media Type",
+      "helpText": "Media type describing the body. Required if a `Body` is specified.",
+      "isOptional": true,
+      "syntax": "code"
+    },
+    "AuthenticationHeader": {
+      "displayName": "Authentication Header",
+      "helpText": "An optional `Name: Value` header, stored as sensitive data, for authentication purposes.",
+      "isOptional": true,
+      "inputType": "password",
+      "syntax": "code"
+    },
+    "OtherHeaders": {
+      "displayName": "Other Headers",
+      "helpText": "Additional headers to send with the request, one per line in `Name: Value` format.",
+      "isOptional": true,
+      "inputType": "longText",
+      "syntax": "code"
+    },
+    "ExtendedErrorDiagnostics": {
+      "displayName": "Extended Error Diagnostics",
+      "helpText": "Whether or not to include outbound request bodies, URLs, etc., and response bodies when requests fail.",
+      "isOptional": true,
+      "inputType": "checkbox"
+    }
+  }
+}

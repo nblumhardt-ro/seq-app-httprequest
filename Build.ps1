@@ -25,6 +25,19 @@ $suffix = @{ $true = ""; $false = "$($branch.Substring(0, [math]::Min(10,$branch
 
 Write-Output "build: Package version suffix is $suffix"
 
+Write-Output "build: Building and testing the WASI app in ./native"
+
+Push-Location native
+
+& cargo build --release --locked --target wasm32-wasip2
+if($LASTEXITCODE -ne 0) { throw "WASI build failed" }
+
+# The ignored tests run the build above under `wasmtime`
+& cargo test --locked -- --include-ignored
+if($LASTEXITCODE -ne 0) { throw "WASI testing failed" }
+
+Pop-Location
+
 foreach ($src in Get-ChildItem src/*) {
     Push-Location $src
 

@@ -66,6 +66,20 @@ specify different app settings.
 
 To easily **inspect your generated HTTP requests**, check out [Webhook.site](https://webhook.site).
 
+### WASI build
+
+The package also carries an experimental build of the app for Seq's WASI sandbox, written in Rust under `native/`. Seq versions that support sandboxed apps run it in place of the .NET implementation; it needs outbound HTTP to be allowed for sandboxed apps.
+
+The WASI build does not yet implement the template language: the URL and body are sent exactly as configured, with no substitutions made.
+
+`Build.ps1` builds and tests it, which requires [`rustup`](https://rustup.rs) and [`wasmtime`](https://wasmtime.dev). To do this by hand:
+
+```shell
+cd native
+cargo build --release --target wasm32-wasip2
+cargo test -- --include-ignored
+```
+
 ## Acknowledgements
 
 Templating support is based on code from [_Serilog.Expressions_](https://github.com/serilog/serilog-expressions).

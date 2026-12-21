@@ -20,5 +20,6 @@
     <Content Include="Cases/*.asv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="../../src/Seq.App.HttpRequest/Seq.App.HttpRequest.d.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -26,6 +26,12 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+      - name: Install wasmtime
+        run: |
+          version=$(cat native/wasmtime_version.txt)
+          name="wasmtime-v$version-x86_64-linux"
+          curl -sSfL "https://github.com/bytecodealliance/wasmtime/releases/download/v$version/$name.tar.xz" | tar -xJ -C "$RUNNER_TEMP"
+          echo "WASMTIME=$RUNNER_TEMP/$name/wasmtime" >> $GITHUB_ENV
       - name: Compute build number
         run: |
           echo "CI_BUILD_NUMBER=$(($CI_BUILD_NUMBER_BASE+200))" >> $GITHUB_ENV

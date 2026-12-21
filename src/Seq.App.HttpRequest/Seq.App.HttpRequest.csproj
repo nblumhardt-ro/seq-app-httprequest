@@ -29,5 +29,7 @@
     <None Include="../../asset/seq-app-httprequest.png" Pack="true" Visible="false" PackagePath="" />
     <None Include="../../LICENSE" Pack="true" PackagePath="" />
     <None Include="./obj/publish/**/*" Exclude="./obj/publish/$(MSBuildProjectName).dll;./obj/publish/Seq.Apps.dll;./obj/publish/Serilog.dll" Pack="true" PackagePath="lib/$(TargetFramework)" />
+    <None Update="$(MSBuildProjectName).d.json" Pack="true" PackagePath="lib/$(TargetFramework)" />
+    <None Include="../../native/target/wasm32-wasip2/release/httprequest.wasm" Pack="true" Visible="false" PackagePath="lib/$(TargetFramework)/wasi-wasm" />
   </ItemGroup>
 </Project>
