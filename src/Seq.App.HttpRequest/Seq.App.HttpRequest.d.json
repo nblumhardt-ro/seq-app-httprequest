@@ -15,7 +15,8 @@
     "Url": {
       "displayName": "URL",
       "helpText": "The target URL. May include template substitutions based on event properties, for example, `https://api.example.com/notify?to={Email}`. Placeholders in templates will be URI-encoded.",
-      "syntax": "template"
+      "syntax": "template",
+      "sandboxRequirements": "The app sandbox must allow outbound HTTP requests to this URL. HTTP redirects are not followed when the app is sandboxed."
     },
     "Method": {
       "helpText": "The HTTP method to use. The default is `POST`.",
